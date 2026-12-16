@@ -6,7 +6,7 @@ We run a small broadcast WebSocket service in Node.js (`legacy/`). Backends POST
 
 Your job is to replace it with a service that runs in containers, scales horizontally, and still delivers every published message to every connected client, whichever replica holds the client and whichever replica receives the publish.
 
-### See it break (2 minutes, Node.js 22+)
+### See it break (2 minutes, Node.js 22+, pnpm)
 
 ```sh
 cd legacy && pnpm install && cd ..
