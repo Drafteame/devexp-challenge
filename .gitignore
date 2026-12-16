@@ -1,0 +1,4 @@
+node_modules/
+.devenv/
+.direnv/
+.pre-commit-config.yaml
