@@ -9,9 +9,9 @@ Your job is to replace it with a service that runs in containers, scales horizon
 ### See it break (2 minutes, Node.js 22+)
 
 ```sh
-cd legacy && npm install && cd ..
-PORT=8081 NODE_ID=replica-a node legacy/server.js &
-PORT=8082 NODE_ID=replica-b node legacy/server.js &
+cd legacy && pnpm install && cd ..
+PORT=8081 NODE_ID=replica-a pnpm run start & \
+PORT=8082 NODE_ID=replica-b pnpm run start &
 
 node tools/broadcast-check.mjs \
   --ws ws://localhost:8081/ws --ws ws://localhost:8082/ws \
