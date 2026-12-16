@@ -55,18 +55,18 @@ Challenge them if you think they are wrong.
 1. **Language.** Clojure, Elixir, Scala or Rust. Prefer one you have not used professionally, and tell us your prior experience either way. Explain the pros and cons of your choice *for this problem*, and what you would pick if the list were open.
 2. **Docker.** Every service you build has a Dockerfile. The stack runs with Docker Compose, with at least 2 replicas of your service behind a load balancer of your choice. Killing one replica must not stop broadcasts to clients on the others.
 3. **devenv.** `devenv shell` on a clean machine (Nix and Docker installed, nothing else) provides everything: language toolchain, build tool, formatter, linter, `pkl`, Node.js 22+ for the checker, and git hooks that run at least the formatter and linter on commit. Expose these devenv scripts, which we will run exactly as named:
-    - `render-config`: evaluates the PKL modules and writes every generated config file.
-    - `stack-up`: builds the images and starts the stack.
-    - `stack-check`: runs `broadcast-check` against the running stack, across at least 2 replicas.
-    - `stack-down`: stops the stack.
-4. **PKL.** PKL is the single source of truth for configuration: ports, hostnames, replica count, backplane addresses, timeouts, limits and the wiring between containers. No such value is written by hand in two places. Anything else that needs it (Compose file, load balancer config, env files, app config) is generated from PKL or reads it. We expect a typed schema with constraints and at least two environments (for example `local` and `production`) that amend a shared base. Secrets such as the publish token never live in PKL files. How the app consumes its config (a language binding, rendered JSON or env, something else) is your call; justify it.
+    - `config:render`: evaluates the PKL modules and writes every generated config file.
+    - `stack:up`: builds the images and starts the stack.
+    - `stack:check`: runs `broadcast-check` against the running stack, across at least 2 replicas.
+    - `stack:down`: stops the stack.
+4. **PKL.** PKL is the single source of truth for configuration: ports, hostnames, replica count, backplane addresses, timeouts, limits and the wiring between containers. No such value is written by hand in two places. Anything else that needs it (Compose file, load balancer config, env files, app config) is generated from PKL or reads it. We expect a typed schema with constraints. Secrets such as the publish token never live in PKL files. How the app consumes its config (a language binding, rendered JSON or env, something else) is your call; justify it.
 
 ## Deliverables
 
-A git repository (a link, or a zip that includes `.git`) containing:
+A git repository containing:
 
 1. Source code, Dockerfiles, PKL modules and your devenv files (`devenv.nix`, `devenv.yaml`, lock file). Whether generated files are committed is your call; explain it.
-2. `docs/ARCHITECTURE.md`, starting from the template provided. It covers at least three ways to solve cross-replica broadcast and why you picked yours, diagrams, delivery semantics, failure modes, a capacity estimate for the production assumptions, how to operate it, the migration from the Node service, and your language choice.
+2. `docs/ARCHITECTURE.md`, starting from the template provided. It covers a couple of options to solve cross-replica broadcast and why you picked yours, diagrams, delivery semantics, failure modes, a capacity estimate for the production assumptions, how to operate it, the migration from the Node service, and your language choice.
 3. `ai-log/`: full, unedited exports of every AI conversation or agent session you used (chat exports, agent transcripts, JSONL, Markdown: any format), plus `ai-log/README.md` filled in from the template.
 4. A commit history that shows how you worked. We read it.
 
@@ -79,20 +79,11 @@ A git repository (a link, or a zip that includes `.git`) containing:
 
 ### Stretch goals (optional, pick one or two at most)
 
-- Catch-up of missed messages when a client reconnects.
 - Graceful drain on SIGTERM that avoids a reconnect storm.
 - A slow-consumer policy, with a test that shows it working.
-- Prometheus metrics and a load-test result.
-- Kubernetes manifests (for example for kind) generated from PKL.
+- OpenTelemetry metrics and a load-test result.
 - Container images built with Nix.
 
-## Submission and live defense
+## Submission
 
-Send the repository by the deadline in your invitation email. We then meet for 60 minutes:
-
-| Time | What happens |
-| --- | --- |
-| 10 min | Live demo from a fresh clone: `devenv shell`, `render-config`, `stack-up`, `stack-check`. We will ask you to kill a replica mid-run. |
-| 25 min | Deep dive into your architecture document. |
-| 15 min | You walk us through your AI log. |
-| 10 min | We give you a change request and design it with you, live. |
+Send the repository link by the deadline in your invitation email. We review it without a live session, so make sure a fresh clone runs with only Nix and Docker installed.

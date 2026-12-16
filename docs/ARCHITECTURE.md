@@ -13,7 +13,7 @@ What this design guarantees, and what it explicitly does not try to do.
 
 ## 3. Options considered
 
-At least three ways to deliver a publish to clients on every replica. For each: how it works, what it costs to run, how it fails, and why you kept or rejected it.
+At least two ways to deliver a publish to clients on every replica. For each: how it works, what it costs to run, how it fails, and why you kept or rejected it.
 
 | Option | How it works | Pros | Cons | Verdict |
 | --- | --- | --- | --- | --- |
