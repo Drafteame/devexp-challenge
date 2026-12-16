@@ -1,6 +1,6 @@
 # ws-broadcast-challenge
 
-Start with [CHALLENGE.md](CHALLENGE.md).
+Start with by forking this repository and then read the instructions from [CHALLENGE.md](CHALLENGE.md).
 
 | Path | What it is |
 | --- | --- |
